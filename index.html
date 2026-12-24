@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#131818">
+  <title>ALBERIA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2050%22%20%3E%3Cstyle%3Esvg%7Bfill%3A%23151a20%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bfill%3A%23f4f4ed%7D%7D%3C%2Fstyle%3E%3Cpath%20transform%3D%22translate(9.8%209)%20skewX(-17)%22%20d%3D%22M1%2032v-6.7h26c2.6%200%203.9-1%203.9-3.1%200-1.6-.9-2.7-3.5-2.7H11.2C4%2019.5.8%2016.3.8%2010.1.8%203.4%204.7%200%2012.5%200H39v6.75H13.4c-2.8%200-4.1.9-4.1%203.05%200%201.8%201.2%202.8%203.7%202.8h16.2c7.1%200%2010.2%203.3%2010.2%209.3%200%206.7-4.1%2010.1-11.8%2010.1Z%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="./src/style.css">
+  <style>
+    #load .brand{font-size:clamp(34px,min(5.2vw,8vh),88px);font-weight:800;letter-spacing:.055em;line-height:1}
+    #alberiaTelegram{position:fixed;z-index:20;left:50%;bottom:max(9px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:7px 13px;border:1px solid #ffffff50;border-radius:20px;background:#101316b8;color:#fff;text-decoration:none;font:500 12px/1.2 "Segoe UI",Tahoma,Arial,sans-serif;backdrop-filter:blur(8px);white-space:nowrap;touch-action:manipulation}
+    #alberiaTelegram:focus-visible{outline:2px solid #ffbf31;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <canvas id="world" aria-label="بازی رانندگی آلبرِیا"></canvas>
+  <main id="hud" hidden></main>
+  <div id="overlay" hidden></div>
+  <div id="load">
+    <div id="plates" aria-hidden="true">
+      <img class="plate visible" alt="" fetchpriority="high" src="/plates/2.webp">
+      <img class="plate" alt="">
+    </div>
+    <div class="bootBlock">
+      <div class="brand" aria-label="ALBERIA">ALBERIA</div>
+      <p class="routeName">گذرگاه سرا</p>
+    </div>
+    <div class="photoNote">
+      <span id="plateName">خط شروع</span>
+      <span id="platePlace">دریاچه سرا</span>
+    </div>
+    <div class="loadFooter">
+      <aside class="boarding" aria-label="راهنمای رانندگی">
+        <span><kbd>W</kbd> رانندگی</span><span><kbd>A</kbd><kbd>D</kbd> فرمان</span><span><kbd>S</kbd> ترمز</span><span><kbd>C</kbd> دوربین</span><span><kbd>Esc</kbd> منو</span>
+      </aside>
+      <div class="loadMeter">
+        <p id="loadMessage" role="status">در حال باز کردن مسیر</p>
+        <span class="loadNumber" aria-hidden="true"></span>
+        <div id="bar"></div>
+      </div>
+    </div>
+  </div>
+  <a id="alberiaTelegram" href="https://t.me/ALBERIAgame" target="_blank" rel="noopener noreferrer" aria-label="کانال تلگرام ALBERIA">کانال تلگرام ALBERIA</a>
+  <script type="module" src="./src/boot.js"></script>
+</body></html>
