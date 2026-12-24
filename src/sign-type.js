@@ -1,4 +1,4 @@
-// Lettering for the enamel plates. Outlines use a 100-unit cap with a
+﻿// Lettering for the enamel plates. Outlines use a 100-unit cap with a
 // small overshoot on curves. No font loading or platform font fallback.
 const shapes={
   A:[73,'M0 100 L27 0 H46 L73 100 H54 L49 79 H23 L18 100 Z M27 63 H45 L36 23 Z'],
@@ -17,7 +17,7 @@ const shapes={
   T:[64,'M0 0 H64 V17 H41 V100 H23 V17 H0 Z'],
   U:[68,'M2 0 H20 V67 Q20 85 34 85 Q48 85 48 67 V0 H66 V67 Q66 101 34 101 Q2 101 2 67 Z'],
   V:[71,'M0 0 H19 L36 75 L52 0 H71 L45 100 H26 Z'],
-  '’':[19,'M0 0 H19 V17 L9 36 H0 L5 17 H0 Z'],
+  'â€™':[19,'M0 0 H19 V17 L9 36 H0 L5 17 H0 Z'],
   ' ':[27,''],
   0:[65,'M1 34 Q1 -1 32.5 -1 Q64 -1 64 34 V66 Q64 101 32.5 101 Q1 101 1 66 Z M19 34 V66 Q19 85 32.5 85 Q46 85 46 66 V34 Q46 15 32.5 15 Q19 15 19 34 Z'],
   1:[43,'M0 17 L25 0 H41 V100 H23 V21 L0 36 Z'],
@@ -34,7 +34,7 @@ const shapes={
 }
 
 export function roadType(c,text,x,y,height,width,colour,spacing=12){
-  const letters=Array.from(text,key=>shapes[key])
+  const letters=Array.from(text,key=>shapes[key]??shapes[' '])
   const run=letters.reduce((sum,[w])=>sum+w+spacing,-spacing)
   const scale=Math.min(height/100,width/run)
   c.save()
@@ -47,3 +47,4 @@ export function roadType(c,text,x,y,height,width,colour,spacing=12){
   }
   c.restore()
 }
+
